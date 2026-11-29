@@ -1,5 +1,8 @@
-require('dotenv').config();
-const { Pool } = require('pg');
+require('dotenv').config({ quiet: true });
+const { Pool, types } = require('pg');
+
+// Return DATE columns as plain 'YYYY-MM-DD' strings (avoids timezone shifting)
+types.setTypeParser(1082, (value) => value);
 
 const isTest = process.env.NODE_ENV === 'test';
 const connectionString = isTest
