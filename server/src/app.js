@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const db = require('./config/db');
 
 const app = express();
 
@@ -10,6 +11,16 @@ app.use(express.json());
 app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'Sweety API is running' });
 });
+
+app.get('/api/health/db', async (req, res, next) => {
+  try {
+    const result = await db.query('SELECT NOW() AS now');
+    res.json({ success: true, message: 'Database connected', time: result.rows[0].now });
+  } catch (err) {
+    next(err);
+  }
+});
+
 
 // 404 for unknown routes
 app.use((req, res) => {
