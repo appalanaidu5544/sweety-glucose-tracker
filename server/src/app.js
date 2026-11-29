@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const db = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const readingRoutes = require('./routes/readingRoutes');
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.get('/api/health/db', async (req, res, next) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/readings', readingRoutes);
 
 // 404 for unknown routes
 app.use((req, res) => {
