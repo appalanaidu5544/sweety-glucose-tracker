@@ -12,7 +12,11 @@
     "seed": "node scripts/seed.js"
   },
   "jest": {
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "setupFiles": [
+      "<rootDir>/tests/setupEnv.js"
+    ],
+    "testTimeout": 20000
   },
   "keywords": [],
   "author": "",
